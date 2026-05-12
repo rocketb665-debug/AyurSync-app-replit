@@ -1,3 +1,5 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
@@ -73,49 +75,49 @@
   --elevate-1: rgba(0,0,0, .03);
   --elevate-2: rgba(0,0,0, .08);
 
-  --background: 40 33% 97%;
-  --foreground: 153 30% 15%;
-  --border: 153 20% 80%;
-  --card: 40 30% 99%;
-  --card-foreground: 153 30% 15%;
-  --card-border: 153 20% 85%;
+  --background: 153 35% 5%;
+  --foreground: 40 20% 95%;
+  --card: 153 30% 8%;
+  --card-foreground: 40 20% 95%;
+  --card-border: 153 20% 14%;
   
-  --popover: 40 30% 99%;
-  --popover-foreground: 153 30% 15%;
-  --popover-border: 153 20% 85%;
+  --popover: 153 30% 8%;
+  --popover-foreground: 40 20% 95%;
+  --popover-border: 153 20% 14%;
 
-  --primary: 153 40% 25%;
-  --primary-foreground: 40 33% 97%;
+  --primary: 153 65% 45%;
+  --primary-foreground: 153 35% 5%;
   
-  --secondary: 42 90% 50%;
-  --secondary-foreground: 153 30% 15%;
+  --secondary: 38 90% 52%;
+  --secondary-foreground: 153 35% 5%;
 
-  --muted: 40 20% 90%;
-  --muted-foreground: 153 20% 40%;
+  --muted: 153 15% 12%;
+  --muted-foreground: 153 10% 55%;
   
-  --accent: 42 80% 60%;
-  --accent-foreground: 153 30% 15%;
+  --accent: 42 95% 55%;
+  --accent-foreground: 153 35% 5%;
 
-  --destructive: 0 84% 40%;
-  --destructive-foreground: 40 33% 97%;
+  --destructive: 12 80% 55%;
+  --destructive-foreground: 40 20% 95%;
 
-  --input: 153 20% 80%;
-  --ring: 153 40% 25%;
+  --border: 153 20% 14%;
+  --input: 153 20% 16%;
+  --ring: 153 65% 45%;
   
-  --sidebar: 40 30% 95%;
-  --sidebar-foreground: 153 30% 15%;
-  --sidebar-border: 153 20% 80%;
-  --sidebar-primary: 153 40% 25%;
-  --sidebar-primary-foreground: 40 33% 97%;
-  --sidebar-accent: 42 90% 50%;
-  --sidebar-accent-foreground: 153 30% 15%;
-  --sidebar-ring: 153 40% 25%;
+  --sidebar: 153 35% 5%;
+  --sidebar-foreground: 40 20% 95%;
+  --sidebar-border: 153 20% 14%;
+  --sidebar-primary: 153 65% 45%;
+  --sidebar-primary-foreground: 153 35% 5%;
+  --sidebar-accent: 153 15% 12%;
+  --sidebar-accent-foreground: 40 20% 95%;
+  --sidebar-ring: 153 65% 45%;
 
-  --chart-1: 153 40% 30%;
-  --chart-2: 42 90% 50%;
-  --chart-3: 153 20% 50%;
-  --chart-4: 42 70% 60%;
-  --chart-5: 153 10% 70%;
+  --chart-1: 153 65% 45%;
+  --chart-2: 38 90% 52%;
+  --chart-3: 153 15% 12%;
+  --chart-4: 42 95% 55%;
+  --chart-5: 12 80% 55%;
 
   --app-font-sans: 'Space Grotesk', sans-serif;
   --app-font-serif: 'Fraunces', serif;
@@ -149,49 +151,49 @@
   --elevate-1: rgba(255,255,255, .04);
   --elevate-2: rgba(255,255,255, .09);
 
-  --background: 153 40% 8%;
-  --foreground: 40 33% 97%;
-  --border: 153 30% 20%;
-  --card: 153 40% 12%;
-  --card-foreground: 40 33% 97%;
-  --card-border: 153 30% 20%;
+  --background: 153 35% 5%;
+  --foreground: 40 20% 95%;
+  --border: 153 20% 14%;
+  --card: 153 30% 8%;
+  --card-foreground: 40 20% 95%;
+  --card-border: 153 20% 14%;
   
-  --popover: 153 40% 12%;
-  --popover-foreground: 40 33% 97%;
-  --popover-border: 153 30% 20%;
+  --popover: 153 30% 8%;
+  --popover-foreground: 40 20% 95%;
+  --popover-border: 153 20% 14%;
 
-  --primary: 42 90% 50%;
-  --primary-foreground: 153 40% 8%;
+  --primary: 153 65% 45%;
+  --primary-foreground: 153 35% 5%;
   
-  --secondary: 153 30% 20%;
-  --secondary-foreground: 40 33% 97%;
+  --secondary: 38 90% 52%;
+  --secondary-foreground: 153 35% 5%;
 
-  --muted: 153 30% 15%;
-  --muted-foreground: 153 20% 60%;
+  --muted: 153 15% 12%;
+  --muted-foreground: 153 10% 55%;
   
-  --accent: 42 80% 60%;
-  --accent-foreground: 153 40% 8%;
+  --accent: 42 95% 55%;
+  --accent-foreground: 153 35% 5%;
 
-  --destructive: 0 84% 60%;
-  --destructive-foreground: 40 33% 97%;
+  --destructive: 12 80% 55%;
+  --destructive-foreground: 40 20% 95%;
 
-  --input: 153 30% 25%;
-  --ring: 42 90% 50%;
+  --input: 153 20% 16%;
+  --ring: 153 65% 45%;
 
-  --sidebar: 153 40% 10%;
-  --sidebar-foreground: 40 33% 97%;
-  --sidebar-border: 153 30% 20%;
-  --sidebar-primary: 42 90% 50%;
-  --sidebar-primary-foreground: 153 40% 8%;
-  --sidebar-accent: 153 30% 20%;
-  --sidebar-accent-foreground: 40 33% 97%;
-  --sidebar-ring: 42 90% 50%;
+  --sidebar: 153 35% 5%;
+  --sidebar-foreground: 40 20% 95%;
+  --sidebar-border: 153 20% 14%;
+  --sidebar-primary: 153 65% 45%;
+  --sidebar-primary-foreground: 153 35% 5%;
+  --sidebar-accent: 153 15% 12%;
+  --sidebar-accent-foreground: 40 20% 95%;
+  --sidebar-ring: 153 65% 45%;
 
-  --chart-1: 42 90% 50%;
-  --chart-2: 153 40% 30%;
-  --chart-3: 42 70% 60%;
-  --chart-4: 153 20% 50%;
-  --chart-5: 153 10% 30%;
+  --chart-1: 153 65% 45%;
+  --chart-2: 38 90% 52%;
+  --chart-3: 153 15% 12%;
+  --chart-4: 42 95% 55%;
+  --chart-5: 12 80% 55%;
 
   --shadow-2xs: 0px 2px 0px 0px hsl(0 0% 0% / 0.5);
   --shadow-xs: 0px 2px 0px 0px hsl(0 0% 0% / 0.5);
@@ -218,6 +220,22 @@
 }
 
 @layer utilities {
+  .glass {
+    background: rgba(16, 185, 129, 0.05);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(16, 185, 129, 0.12);
+  }
+
+  @keyframes scanline {
+    0% { top: 10%; }
+    50% { top: 85%; }
+    100% { top: 10%; }
+  }
+  .scan-line {
+    animation: scanline 2s ease-in-out infinite;
+  }
+
   input[type="search"]::-webkit-search-cancel-button {
     @apply hidden;
   }

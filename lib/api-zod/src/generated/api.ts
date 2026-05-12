@@ -59,6 +59,47 @@ export const GetFoodByBarcodeResponse = zod.object({
 });
 
 /**
+ * Sends a base64 image to Gemini Vision to identify food and estimate nutrition
+ * @summary Recognize food from image using AI
+ */
+export const RecognizeFoodBody = zod.object({
+  imageBase64: zod.string().describe("Base64-encoded image data"),
+  mimeType: zod.string().describe("MIME type of the image (e.g. image\/jpeg)"),
+});
+
+export const RecognizeFoodResponse = zod.object({
+  foodName: zod.string(),
+  description: zod.string(),
+  estimatedCalories: zod
+    .number()
+    .nullable()
+    .describe("Estimated kcal per serving"),
+  estimatedServingSize: zod.string().nullish(),
+  ingredients: zod
+    .array(zod.string())
+    .describe("Identified likely ingredients"),
+  redFlagIngredients: zod
+    .array(zod.string())
+    .optional()
+    .describe("Flagged harmful or processed ingredients"),
+  vedicTag: zod.enum(["Sattvic", "Rajasic", "Tamasic"]),
+  vedicReason: zod.string(),
+  nutriments: zod
+    .object({
+      energy_kcal_100g: zod.number().nullish(),
+      fat_100g: zod.number().nullish(),
+      saturated_fat_100g: zod.number().nullish(),
+      carbohydrates_100g: zod.number().nullish(),
+      sugars_100g: zod.number().nullish(),
+      fiber_100g: zod.number().nullish(),
+      proteins_100g: zod.number().nullish(),
+      salt_100g: zod.number().nullish(),
+      sodium_100g: zod.number().nullish(),
+    })
+    .optional(),
+});
+
+/**
  * Packages food data into a structured JSON payload for AyurSync Gemini AI Rishi Audit
  * @summary Create Rishi Audit payload
  */
@@ -97,50 +138,122 @@ export const CreateRishiAuditBody = zod.object({
     allergens: zod.string().nullish(),
     labels: zod.string().nullish(),
   }),
+  recognizedFood: zod
+    .object({
+      foodName: zod.string(),
+      description: zod.string(),
+      estimatedCalories: zod
+        .number()
+        .nullable()
+        .describe("Estimated kcal per serving"),
+      estimatedServingSize: zod.string().nullish(),
+      ingredients: zod
+        .array(zod.string())
+        .describe("Identified likely ingredients"),
+      redFlagIngredients: zod
+        .array(zod.string())
+        .optional()
+        .describe("Flagged harmful or processed ingredients"),
+      vedicTag: zod.enum(["Sattvic", "Rajasic", "Tamasic"]),
+      vedicReason: zod.string(),
+      nutriments: zod
+        .object({
+          energy_kcal_100g: zod.number().nullish(),
+          fat_100g: zod.number().nullish(),
+          saturated_fat_100g: zod.number().nullish(),
+          carbohydrates_100g: zod.number().nullish(),
+          sugars_100g: zod.number().nullish(),
+          fiber_100g: zod.number().nullish(),
+          proteins_100g: zod.number().nullish(),
+          salt_100g: zod.number().nullish(),
+          sodium_100g: zod.number().nullish(),
+        })
+        .optional(),
+    })
+    .optional(),
   userNotes: zod.string().nullish(),
+  scanMode: zod.enum(["barcode", "vision"]).optional(),
 });
 
 export const CreateRishiAuditResponse = zod.object({
   auditId: zod.string(),
   timestamp: zod.string(),
-  product: zod.object({
-    barcode: zod.string(),
-    found: zod.boolean(),
-    productName: zod.string().nullish(),
-    brand: zod.string().nullish(),
-    imageUrl: zod.string().nullish(),
-    nutriScore: zod
-      .string()
-      .nullish()
-      .describe("Nutri-Score grade (a, b, c, d, e)"),
-    novaGroup: zod
-      .number()
-      .nullish()
-      .describe("NOVA food processing group (1-4)"),
-    ingredients: zod.string().nullish(),
-    expiryDate: zod.string().nullish(),
-    quantity: zod.string().nullish(),
-    categories: zod.string().nullish(),
-    nutriments: zod
-      .object({
-        energy_kcal_100g: zod.number().nullish(),
-        fat_100g: zod.number().nullish(),
-        saturated_fat_100g: zod.number().nullish(),
-        carbohydrates_100g: zod.number().nullish(),
-        sugars_100g: zod.number().nullish(),
-        fiber_100g: zod.number().nullish(),
-        proteins_100g: zod.number().nullish(),
-        salt_100g: zod.number().nullish(),
-        sodium_100g: zod.number().nullish(),
-      })
-      .optional(),
-    allergens: zod.string().nullish(),
-    labels: zod.string().nullish(),
-  }),
+  product: zod
+    .object({
+      barcode: zod.string(),
+      found: zod.boolean(),
+      productName: zod.string().nullish(),
+      brand: zod.string().nullish(),
+      imageUrl: zod.string().nullish(),
+      nutriScore: zod
+        .string()
+        .nullish()
+        .describe("Nutri-Score grade (a, b, c, d, e)"),
+      novaGroup: zod
+        .number()
+        .nullish()
+        .describe("NOVA food processing group (1-4)"),
+      ingredients: zod.string().nullish(),
+      expiryDate: zod.string().nullish(),
+      quantity: zod.string().nullish(),
+      categories: zod.string().nullish(),
+      nutriments: zod
+        .object({
+          energy_kcal_100g: zod.number().nullish(),
+          fat_100g: zod.number().nullish(),
+          saturated_fat_100g: zod.number().nullish(),
+          carbohydrates_100g: zod.number().nullish(),
+          sugars_100g: zod.number().nullish(),
+          fiber_100g: zod.number().nullish(),
+          proteins_100g: zod.number().nullish(),
+          salt_100g: zod.number().nullish(),
+          sodium_100g: zod.number().nullish(),
+        })
+        .optional(),
+      allergens: zod.string().nullish(),
+      labels: zod.string().nullish(),
+    })
+    .optional(),
+  recognizedFood: zod
+    .object({
+      foodName: zod.string(),
+      description: zod.string(),
+      estimatedCalories: zod
+        .number()
+        .nullable()
+        .describe("Estimated kcal per serving"),
+      estimatedServingSize: zod.string().nullish(),
+      ingredients: zod
+        .array(zod.string())
+        .describe("Identified likely ingredients"),
+      redFlagIngredients: zod
+        .array(zod.string())
+        .optional()
+        .describe("Flagged harmful or processed ingredients"),
+      vedicTag: zod.enum(["Sattvic", "Rajasic", "Tamasic"]),
+      vedicReason: zod.string(),
+      nutriments: zod
+        .object({
+          energy_kcal_100g: zod.number().nullish(),
+          fat_100g: zod.number().nullish(),
+          saturated_fat_100g: zod.number().nullish(),
+          carbohydrates_100g: zod.number().nullish(),
+          sugars_100g: zod.number().nullish(),
+          fiber_100g: zod.number().nullish(),
+          proteins_100g: zod.number().nullish(),
+          salt_100g: zod.number().nullish(),
+          sodium_100g: zod.number().nullish(),
+        })
+        .optional(),
+    })
+    .optional(),
   userNotes: zod.string().nullish(),
+  scanMode: zod.string().optional(),
   ayurSyncData: zod.object({
     requestType: zod.string().optional(),
     analysisTarget: zod.string().optional(),
+    vedicTag: zod.string().nullish(),
+    vedicReason: zod.string().nullish(),
     nutritionSummary: zod
       .object({
         calories: zod.number().nullish(),
@@ -156,4 +269,93 @@ export const CreateRishiAuditResponse = zod.object({
       })
       .optional(),
   }),
+});
+
+/**
+ * @summary List all conversations
+ */
+export const ListGeminiConversationsResponseItem = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  createdAt: zod.coerce.date(),
+});
+export const ListGeminiConversationsResponse = zod.array(
+  ListGeminiConversationsResponseItem,
+);
+
+/**
+ * @summary Create a new conversation
+ */
+export const CreateGeminiConversationBody = zod.object({
+  title: zod.string(),
+});
+
+/**
+ * @summary Get conversation with messages
+ */
+export const GetGeminiConversationParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const GetGeminiConversationResponse = zod.object({
+  id: zod.number(),
+  title: zod.string(),
+  createdAt: zod.coerce.date(),
+  messages: zod.array(
+    zod.object({
+      id: zod.number(),
+      conversationId: zod.number(),
+      role: zod.string(),
+      content: zod.string(),
+      createdAt: zod.coerce.date(),
+    }),
+  ),
+});
+
+/**
+ * @summary Delete a conversation
+ */
+export const DeleteGeminiConversationParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+/**
+ * @summary List messages in a conversation
+ */
+export const ListGeminiMessagesParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const ListGeminiMessagesResponseItem = zod.object({
+  id: zod.number(),
+  conversationId: zod.number(),
+  role: zod.string(),
+  content: zod.string(),
+  createdAt: zod.coerce.date(),
+});
+export const ListGeminiMessagesResponse = zod.array(
+  ListGeminiMessagesResponseItem,
+);
+
+/**
+ * @summary Send a message and receive an AI response (SSE stream)
+ */
+export const SendGeminiMessageParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const SendGeminiMessageBody = zod.object({
+  content: zod.string(),
+});
+
+/**
+ * @summary Generate an image from a text prompt
+ */
+export const GenerateGeminiImageBody = zod.object({
+  prompt: zod.string(),
+});
+
+export const GenerateGeminiImageResponse = zod.object({
+  b64_json: zod.string(),
+  mimeType: zod.string(),
 });

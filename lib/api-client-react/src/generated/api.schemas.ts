@@ -64,10 +64,55 @@ export interface FoodProduct {
   labels?: string | null;
 }
 
+export interface RecognizeFoodBody {
+  /** Base64-encoded image data */
+  imageBase64: string;
+  /** MIME type of the image (e.g. image/jpeg) */
+  mimeType: string;
+}
+
+export type RecognizedFoodVedicTag =
+  (typeof RecognizedFoodVedicTag)[keyof typeof RecognizedFoodVedicTag];
+
+export const RecognizedFoodVedicTag = {
+  Sattvic: "Sattvic",
+  Rajasic: "Rajasic",
+  Tamasic: "Tamasic",
+} as const;
+
+export interface RecognizedFood {
+  foodName: string;
+  description: string;
+  /**
+   * Estimated kcal per serving
+   * @nullable
+   */
+  estimatedCalories: number | null;
+  /** @nullable */
+  estimatedServingSize?: string | null;
+  /** Identified likely ingredients */
+  ingredients: string[];
+  /** Flagged harmful or processed ingredients */
+  redFlagIngredients?: string[];
+  vedicTag: RecognizedFoodVedicTag;
+  vedicReason: string;
+  nutriments?: Nutriments;
+}
+
+export type RishiAuditInputScanMode =
+  (typeof RishiAuditInputScanMode)[keyof typeof RishiAuditInputScanMode];
+
+export const RishiAuditInputScanMode = {
+  barcode: "barcode",
+  vision: "vision",
+} as const;
+
 export interface RishiAuditInput {
   product: FoodProduct;
+  recognizedFood?: RecognizedFood;
   /** @nullable */
   userNotes?: string | null;
+  scanMode?: RishiAuditInputScanMode;
 }
 
 export type RishiAuditPayloadAyurSyncDataNutritionSummaryMacros = {
@@ -92,18 +137,66 @@ export type RishiAuditPayloadAyurSyncDataNutritionSummary = {
 export type RishiAuditPayloadAyurSyncData = {
   requestType?: string;
   analysisTarget?: string;
+  /** @nullable */
+  vedicTag?: string | null;
+  /** @nullable */
+  vedicReason?: string | null;
   nutritionSummary?: RishiAuditPayloadAyurSyncDataNutritionSummary;
 };
 
 export interface RishiAuditPayload {
   auditId: string;
   timestamp: string;
-  product: FoodProduct;
+  product?: FoodProduct;
+  recognizedFood?: RecognizedFood;
   /** @nullable */
   userNotes?: string | null;
+  scanMode?: string;
   ayurSyncData: RishiAuditPayloadAyurSyncData;
 }
 
 export interface ErrorResponse {
+  error: string;
+}
+
+export interface GeminiConversation {
+  id: number;
+  title: string;
+  createdAt: string;
+}
+
+export interface GeminiMessage {
+  id: number;
+  conversationId: number;
+  role: string;
+  content: string;
+  createdAt: string;
+}
+
+export interface CreateGeminiConversationBody {
+  title: string;
+}
+
+export interface SendGeminiMessageBody {
+  content: string;
+}
+
+export interface GeminiConversationWithMessages {
+  id: number;
+  title: string;
+  createdAt: string;
+  messages: GeminiMessage[];
+}
+
+export interface GenerateGeminiImageBody {
+  prompt: string;
+}
+
+export interface GenerateGeminiImageResponse {
+  b64_json: string;
+  mimeType: string;
+}
+
+export interface GeminiError {
   error: string;
 }
