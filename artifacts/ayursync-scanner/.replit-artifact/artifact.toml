@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "AyurSync Food Scanner"
+version = "1.0.0"
+id = "artifacts/ayursync-scanner"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20030
+
+[services.development]
+run = "pnpm --filter @workspace/ayursync-scanner run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/ayursync-scanner", "run", "build" ]
+publicDir = "artifacts/ayursync-scanner/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20030"
+BASE_PATH = "/"

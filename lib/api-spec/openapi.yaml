@@ -3,13 +3,15 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: AyurSync Food & Barcode Scanner API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: food
+    description: Food barcode scanning and nutrition data
 paths:
   /healthz:
     get:
@@ -24,6 +26,60 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /food/barcode/{barcode}:
+    get:
+      operationId: getFoodByBarcode
+      tags: [food]
+      summary: Get food product by barcode
+      description: Fetches nutrition data from Open Food Facts by EAN-13 or UPC barcode
+      parameters:
+        - name: barcode
+          in: path
+          required: true
+          schema:
+            type: string
+          description: EAN-13 or UPC barcode number
+      responses:
+        "200":
+          description: Product found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FoodProduct"
+        "404":
+          description: Product not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "500":
+          description: External API error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /food/audit:
+    post:
+      operationId: createRishiAudit
+      tags: [food]
+      summary: Create Rishi Audit payload
+      description: Packages food data into a structured JSON payload for AyurSync Gemini AI Rishi Audit
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RishiAuditInput"
+      responses:
+        "200":
+          description: Audit payload created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RishiAuditPayload"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +90,121 @@ components:
       required:
         - status
 
+    Nutriments:
+      type: object
+      properties:
+        energy_kcal_100g:
+          type: ["number", "null"]
+        fat_100g:
+          type: ["number", "null"]
+        saturated_fat_100g:
+          type: ["number", "null"]
+        carbohydrates_100g:
+          type: ["number", "null"]
+        sugars_100g:
+          type: ["number", "null"]
+        fiber_100g:
+          type: ["number", "null"]
+        proteins_100g:
+          type: ["number", "null"]
+        salt_100g:
+          type: ["number", "null"]
+        sodium_100g:
+          type: ["number", "null"]
+
+    FoodProduct:
+      type: object
+      required:
+        - barcode
+        - found
+      properties:
+        barcode:
+          type: string
+        found:
+          type: boolean
+        productName:
+          type: ["string", "null"]
+        brand:
+          type: ["string", "null"]
+        imageUrl:
+          type: ["string", "null"]
+        nutriScore:
+          type: ["string", "null"]
+          description: Nutri-Score grade (a, b, c, d, e)
+        novaGroup:
+          type: ["integer", "null"]
+          description: NOVA food processing group (1-4)
+        ingredients:
+          type: ["string", "null"]
+        expiryDate:
+          type: ["string", "null"]
+        quantity:
+          type: ["string", "null"]
+        categories:
+          type: ["string", "null"]
+        nutriments:
+          $ref: "#/components/schemas/Nutriments"
+        allergens:
+          type: ["string", "null"]
+        labels:
+          type: ["string", "null"]
+
+    RishiAuditInput:
+      type: object
+      required:
+        - product
+      properties:
+        product:
+          $ref: "#/components/schemas/FoodProduct"
+        userNotes:
+          type: ["string", "null"]
+
+    RishiAuditPayload:
+      type: object
+      required:
+        - auditId
+        - timestamp
+        - product
+        - ayurSyncData
+      properties:
+        auditId:
+          type: string
+        timestamp:
+          type: string
+        product:
+          $ref: "#/components/schemas/FoodProduct"
+        userNotes:
+          type: ["string", "null"]
+        ayurSyncData:
+          type: object
+          properties:
+            requestType:
+              type: string
+            analysisTarget:
+              type: string
+            nutritionSummary:
+              type: object
+              properties:
+                calories:
+                  type: ["number", "null"]
+                macros:
+                  type: object
+                  properties:
+                    fat:
+                      type: ["number", "null"]
+                    carbs:
+                      type: ["number", "null"]
+                    protein:
+                      type: ["number", "null"]
+                processingLevel:
+                  type: ["string", "null"]
+                nutriScore:
+                  type: ["string", "null"]
+
+    ErrorResponse:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: string
